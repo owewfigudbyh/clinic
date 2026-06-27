@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmilePro Dental Clinic — Стоматология в Ташкенте</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #2563eb;
+    --teal: #0ea5e9;
+    --cyan: #06b6d4;
+    --light-blue: #e0f2fe;
+    --soft-blue: #f0f9ff;
+    --gray: #64748b;
+    --light-gray: #f8fafc;
+    --dark: #0f172a;
+    --white: #ffffff;
+    --gradient: linear-gradient(135deg, #0ea5e9, #2563eb);
+    --gradient-soft: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+    --shadow: 0 4px 24px rgba(14,165,233,0.12);
+    --shadow-lg: 0 16px 48px rgba(14,165,233,0.18);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--light-gray); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 10px; }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(14,165,233,0.1);
+    transition: all 0.3s ease;
+  }
+  .header.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.08); }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 72px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--gradient);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(14,165,233,0.35);
+  }
+  .logo-text { font-size: 18px; font-weight: 800; color: var(--dark); }
+  .logo-text span { color: var(--teal); }
+  .nav { display: flex; align-items: center; gap: 8px; }
+  .nav a {
+    padding: 8px 16px; border-radius: 8px;
+    text-decoration: none; font-size: 14px; font-weight: 500; color: var(--gray);
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--teal); background: var(--light-blue); }
+  .header-btn {
+    padding: 10px 22px; border-radius: 10px;
+    background: var(--gradient); color: white;
+    font-size: 14px; font-weight: 600; border: none; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    box-shadow: 0 4px 14px rgba(14,165,233,0.4);
+    transition: all 0.3s;
+  }
+  .header-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(14,165,233,0.5); }
+  .burger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .burger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--dark); border-radius: 2px; transition: all 0.3s;
+  }
+  .mobile-nav {
+    display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+    background: white; z-index: 999; padding: 32px;
+    flex-direction: column; gap: 8px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    padding: 14px 20px; border-radius: 12px; text-decoration: none;
+    font-size: 16px; font-weight: 500; color: var(--dark);
+    transition: all 0.2s; border: 1px solid transparent;
+  }
+  .mobile-nav a:hover { background: var(--soft-blue); border-color: var(--light-blue); color: var(--teal); }
+  .mobile-nav .mob-btn {
+    margin-top: 12px; padding: 14px; text-align: center;
+    background: var(--gradient); color: white; border-radius: 12px;
+    font-weight: 700; font-size: 16px;
+  }
+
+  /* ===== SECTIONS COMMON ===== */
+  section { padding: 100px 32px; }
+  .container { max-width: 1280px; margin: 0 auto; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 100px;
+    background: var(--light-blue); color: var(--teal);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800; color: var(--dark);
+    line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-title span { color: var(--teal); }
+  .section-sub {
+    font-size: 17px; color: var(--gray); line-height: 1.7;
+    max-width: 560px; margin-bottom: 56px;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 12px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    text-decoration: none; border: none; transition: all 0.3s;
+  }
+  .btn-primary {
+    background: var(--gradient); color: white;
+    box-shadow: 0 6px 20px rgba(14,165,233,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(14,165,233,0.5); }
+  .btn-outline {
+    background: transparent; color: var(--teal);
+    border: 2px solid var(--teal);
+  }
+  .btn-outline:hover { background: var(--light-blue); transform: translateY(-3px); }
+  .btn-sm { padding: 10px 20px; font-size: 13px; border-radius: 10px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh; padding: 120px 32px 80px;
+    background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%);
+    display: flex; align-items: center; overflow: hidden;
+    position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.08) 0%, transparent 70%);
+    top: -100px; right: -100px; pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+    bottom: 0; left: 20%; pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2);
+    padding: 8px 18px; border-radius: 100px;
+    font-size: 13px; font-weight: 600; color: var(--teal);
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; color: #22c55e; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800; line-height: 1.1;
+    color: var(--dark); margin-bottom: 20px;
+  }
+  .hero-title span {
+    background: var(--gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--gray); line-height: 1.7;
+    margin-bottom: 40px; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hero-stat { }
+  .hero-stat-num {
+    font-size: 28px; font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .hero-stat-label { font-size: 13px; color: var(--gray); margin-top: 4px; }
+  .hero-visual { position: relative; display: flex; justify-content: center; }
+  .hero-img-wrap {
+    width: 100%; max-width: 500px;
+    aspect-ratio: 4/5;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #dbeafe, #e0f2fe);
+    position: relative; overflow: hidden;
+    box-shadow: 0 24px 64px rgba(14,165,233,0.2);
+  }
+  .hero-3d {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 180px; line-height: 1;
+    background: linear-gradient(145deg, #bfdbfe, #bae6fd);
+    position: relative;
+  }
+  .hero-3d::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(255,255,255,0.5));
+  }
+  .tooth-svg {
+    width: 280px; height: 280px;
+    filter: drop-shadow(0 20px 40px rgba(14,165,233,0.3));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-18px) rotate(2deg); }
+  }
+  .floating-card {
+    position: absolute; background: white;
+    border-radius: 16px; padding: 12px 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600; color: var(--dark);
+    animation: floatCard 3s ease-in-out infinite;
+    border: 1px solid rgba(14,165,233,0.1);
+  }
+  .floating-card:nth-child(1) { top: 40px; left: -30px; animation-delay: 0s; }
+  .floating-card:nth-child(2) { bottom: 100px; left: -40px; animation-delay: 1s; }
+  .floating-card:nth-child(3) { top: 160px; right: -30px; animation-delay: 2s; }
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .fc-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--gradient); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .fc-label { font-size: 11px; color: var(--gray); font-weight: 400; }
+
+  /* ===== ADVANTAGES ===== */
+  .advantages { background: var(--white); }
+  .adv-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .adv-card {
+    padding: 36px 28px; border-radius: var(--radius);
+    background: var(--white);
+    border: 1.5px solid #e2e8f0;
+    transition: all 0.35s;
+    position: relative; overflow: hidden;
+  }
+  .adv-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gradient); border-radius: var(--radius) var(--radius) 0 0;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .adv-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .adv-card:hover::before { opacity: 1; }
+  .adv-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin-bottom: 20px;
+    background: var(--gradient-soft);
+    box-shadow: 0 4px 16px rgba(14,165,233,0.15);
+    transition: transform 0.3s;
+  }
+  .adv-card:hover .adv-icon { transform: scale(1.1) rotate(-5deg); }
+  .adv-title { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+  .adv-desc { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--light-gray); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .srv-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 32px 28px; border: 1.5px solid #e2e8f0;
+    transition: all 0.35s; position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .srv-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(14,165,233,0.15);
+    border-color: var(--teal);
+  }
+  .srv-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--gradient-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 18px;
+    transition: transform 0.3s;
+  }
+  .srv-card:hover .srv-icon { transform: scale(1.12) rotate(-6deg); }
+  .srv-name { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .srv-desc { font-size: 13px; color: var(--gray); line-height: 1.6; margin-bottom: 20px; }
+  .srv-price {
+    font-size: 15px; font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+  .srv-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--teal);
+    cursor: pointer; transition: gap 0.2s;
+    background: none; border: none;
+  }
+  .srv-btn:hover { gap: 10px; }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--white); }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 4/3;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #dbeafe 0%, #bfdbfe 50%, #e0f2fe 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 120px;
+    box-shadow: 0 24px 60px rgba(14,165,233,0.2);
+    position: relative; overflow: hidden;
+  }
+  .about-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(255,255,255,0.3));
+  }
+  .about-badge-wrap {
+    position: absolute; bottom: -20px; right: -20px;
+    background: white; border-radius: 20px; padding: 20px 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 14px;
+    border: 1px solid rgba(14,165,233,0.1);
+  }
+  .about-badge-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--gradient); display: flex; align-items: center;
+    justify-content: center; font-size: 22px;
+  }
+  .about-badge-num { font-size: 22px; font-weight: 800; color: var(--dark); }
+  .about-badge-text { font-size: 12px; color: var(--gray); }
+  .about-list { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .about-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; color: var(--dark); font-weight: 500;
+  }
+  .about-check {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--gradient); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 12px; color: white; flex-shrink: 0;
+  }
+
+  /* ===== DOCTORS ===== */
+  .doctors { background: var(--light-gray); }
+  .doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .doc-card {
+    background: white; border-radius: var(--radius);
+    overflow: hidden; border: 1.5px solid #e2e8f0;
+    transition: all 0.35s;
+  }
+  .doc-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--teal); }
+  .doc-photo {
+    height: 260px;
+    background: linear-gradient(145deg, #dbeafe, #bae6fd);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative;
+  }
+  .doc-photo::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 60px; background: linear-gradient(transparent, white);
+  }
+  .doc-body { padding: 24px 28px 28px; }
+  .doc-name { font-size: 19px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .doc-spec { font-size: 14px; color: var(--teal); font-weight: 500; margin-bottom: 14px; }
+  .doc-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .doc-exp { font-size: 13px; color: var(--gray); }
+  .doc-exp strong { color: var(--dark); }
+  .doc-stars { color: #f59e0b; font-size: 15px; letter-spacing: 1px; }
+  .doc-btn { width: 100%; }
+
+  /* ===== STEPS ===== */
+  .steps { background: linear-gradient(160deg, #f0f9ff, #e0f2fe); }
+  .steps-track {
+    display: flex; gap: 0; position: relative; margin-top: 60px;
+  }
+  .steps-track::before {
+    content: ''; position: absolute;
+    top: 48px; left: 60px; right: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+    z-index: 0;
+  }
+  .step {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 0 20px; position: relative; z-index: 1;
+  }
+  .step-icon {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: white; border: 3px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(14,165,233,0.2);
+    transition: all 0.3s;
+  }
+  .step:hover .step-icon {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(14,165,233,0.35);
+  }
+  .step-num {
+    position: absolute; top: -4px; right: calc(50% - 56px);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gradient); color: white;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .step-desc { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* ===== REVIEWS ===== */
+  .reviews { background: var(--white); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .rev-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 32px; border: 1.5px solid #e2e8f0;
+    transition: all 0.3s; position: relative;
+  }
+  .rev-card::before {
+    content: '"'; position: absolute; top: 16px; right: 24px;
+    font-family: 'Playfair Display', serif; font-size: 80px;
+    color: var(--light-blue); line-height: 1;
+    pointer-events: none;
+  }
+  .rev-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: var(--light-blue); }
+  .rev-stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; margin-bottom: 16px; }
+  .rev-text { font-size: 15px; color: var(--gray); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+  .rev-author { display: flex; align-items: center; gap: 14px; }
+  .rev-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--gradient); display: flex; align-items: center;
+    justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  .rev-name { font-size: 15px; font-weight: 700; color: var(--dark); }
+  .rev-meta { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  /* ===== BEFORE AFTER ===== */
+  .before-after { background: var(--light-gray); }
+  .ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .ba-card {
+    background: white; border-radius: var(--radius);
+    overflow: hidden; border: 1.5px solid #e2e8f0;
+    transition: all 0.35s;
+  }
+  .ba-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .ba-images { display: grid; grid-template-columns: 1fr 1fr; height: 200px; }
+  .ba-before, .ba-after {
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px; font-size: 36px;
+  }
+  .ba-before { background: linear-gradient(145deg, #fef3c7, #fde68a); }
+  .ba-after { background: linear-gradient(145deg, #d1fae5, #a7f3d0); }
+  .ba-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 6px;
+  }
+  .ba-before .ba-label { background: rgba(245,158,11,0.2); color: #92400e; }
+  .ba-after .ba-label { background: rgba(16,185,129,0.2); color: #065f46; }
+  .ba-body { padding: 20px 24px; }
+  .ba-type { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .ba-info { font-size: 13px; color: var(--gray); }
+
+  /* ===== FORM ===== */
+  .booking { background: linear-gradient(160deg, #0ea5e9, #2563eb); }
+  .booking-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .booking-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px); font-weight: 800; color: white; margin-bottom: 12px;
+  }
+  .booking-sub { font-size: 16px; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 40px; }
+  .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+  .contact-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 18px 22px;
+    display: flex; align-items: center; gap: 16px;
+    transition: all 0.3s;
+  }
+  .contact-card:hover { background: rgba(255,255,255,0.2); transform: translateX(4px); }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-label { font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 2px; }
+  .contact-val { font-size: 14px; font-weight: 600; color: white; }
+  .form-wrap {
+    background: white; border-radius: 24px; padding: 40px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.15);
+  }
+  .form-title { font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 24px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .form-input, .form-select, .form-textarea {
+    padding: 12px 16px; border-radius: 10px;
+    border: 1.5px solid #e2e8f0; font-size: 14px;
+    font-family: inherit; color: var(--dark);
+    background: var(--light-gray); transition: all 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--teal); background: white;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
+  }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-btn { width: 100%; margin-top: 8px; justify-content: center; font-size: 16px; padding: 16px; }
+
+  /* ===== FOOTER ===== */
+  .footer { background: var(--dark); padding: 80px 32px 32px; color: rgba(255,255,255,0.7); }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand {}
+  .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .footer-logo-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--gradient); display: flex;
+    align-items: center; justify-content: center; font-size: 18px;
+  }
+  .footer-logo-text { font-size: 16px; font-weight: 800; color: white; }
+  .footer-desc { font-size: 14px; line-height: 1.7; margin-bottom: 24px; max-width: 280px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .soc-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .soc-btn:hover { background: var(--teal); transform: translateY(-2px); }
+  .footer-col h4 { font-size: 15px; font-weight: 700; color: white; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-size: 14px; color: rgba(255,255,255,0.6); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--teal); }
+  .footer-bottom {
+    max-width: 1280px; margin: 0 auto;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .adv-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    section { padding: 72px 24px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { display: none; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .booking-inner { grid-template-columns: 1fr; }
+    .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .steps-track { flex-direction: column; gap: 40px; align-items: flex-start; }
+    .steps-track::before { top: 48px; left: 48px; bottom: 48px; right: auto; width: 2px; height: auto; }
+    .step { flex-direction: row; text-align: left; gap: 20px; padding: 0; }
+    .step-icon { margin-bottom: 0; flex-shrink: 0; }
+    .step-num { right: auto; left: 64px; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { padding: 0 16px; }
+    .nav, .header-btn { display: none; }
+    .burger { display: flex; }
+    section { padding: 60px 16px; }
+    .hero { padding: 100px 16px 60px; }
+    .hero-title { font-size: 32px; }
+    .hero-btns { flex-direction: column; }
+    .hero-btns .btn { text-align: center; justify-content: center; }
+    .adv-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .ba-grid { grid-template-columns: 1fr; }
+    .doctors-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 20px; }
+    .about-badge-wrap { right: 0; bottom: -16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🦷</div>
+      <span class="logo-text">SmilePro <span>Dental</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#about">О нас</a>
+      <a href="#services">Услуги</a>
+      <a href="#doctors">Врачи</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="header-btn">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobile()">О клинике</a>
+  <a href="#services" onclick="closeMobile()">Услуги</a>
+  <a href="#doctors" onclick="closeMobile()">Врачи</a>
+  <a href="#steps" onclick="closeMobile()">Этапы лечения</a>
+  <a href="#reviews" onclick="closeMobile()">Отзывы</a>
+  <a href="#contact" onclick="closeMobile()">Контакты</a>
+  <a href="#contact" class="mob-btn" onclick="closeMobile()">📅 Записаться на консультацию</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Стоматология нового поколения</div>
+      <h1 class="hero-title">Здоровая улыбка<br/><span>начинается здесь</span></h1>
+      <p class="hero-sub">Современная стоматология в Ташкенте с заботой, комфортом и гарантией качества</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">📅 Записаться на консультацию</a>
+        <a href="#services" class="btn btn-outline">Посмотреть услуги →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">7+</div>
+          <div class="hero-stat-label">лет опыта</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">5000+</div>
+          <div class="hero-stat-label">довольных пациентов</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">положительных отзывов</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <div class="hero-3d">
+          <svg class="tooth-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#bae6fd"/>
+              </linearGradient>
+              <linearGradient id="tg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe"/>
+                <stop offset="100%" stop-color="#7dd3fc"/>
+              </linearGradient>
+              <filter id="shadow">
+                <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0ea5e9" flood-opacity="0.3"/>
+              </filter>
+            </defs>
+            <g filter="url(#shadow)">
+              <path d="M100 15 C55 15, 25 40, 25 75 C25 100, 35 115, 45 130 C55 145, 58 165, 62 185 C65 200, 75 210, 85 205 C95 200, 98 185, 100 170 C102 185, 105 200, 115 205 C125 210, 135 200, 138 185 C142 165, 145 145, 155 130 C165 115, 175 100, 175 75 C175 40, 145 15, 100 15 Z" fill="url(#tg1)" stroke="#bae6fd" stroke-width="2"/>
+              <path d="M100 15 C80 15, 60 25, 50 40 C70 35, 90 32, 100 32 C110 32, 130 35, 150 40 C140 25, 120 15, 100 15 Z" fill="url(#tg2)" opacity="0.7"/>
+              <ellipse cx="75" cy="60" rx="12" ry="18" fill="white" opacity="0.4" transform="rotate(-15, 75, 60)"/>
+            </g>
+            <circle cx="155" cy="30" r="10" fill="#0ea5e9" opacity="0.3"/>
+            <circle cx="40" cy="50" r="6" fill="#2563eb" opacity="0.2"/>
+            <circle cx="170" cy="100" r="8" fill="#06b6d4" opacity="0.25"/>
+          </svg>
+        </div>
+      </div>
+      <div class="floating-card">
+        <div class="fc-icon">🏆</div>
+        <div>
+          <div>Более 7 лет опыта</div>
+          <div class="fc-label">С 2018 года</div>
+        </div>
+      </div>
+      <div class="floating-card">
+        <div class="fc-icon">😊</div>
+        <div>
+          <div>5000+ пациентов</div>
+          <div class="fc-label">Довольных клиентов</div>
+        </div>
+      </div>
+      <div class="floating-card">
+        <div class="fc-icon">⚕️</div>
+        <div>
+          <div>Современное</div>
+          <div class="fc-label">оборудование</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVANTAGES ===== -->
+<section class="advantages" id="advantages">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">✦ Почему мы</div>
+      <h2 class="section-title">Наши <span>преимущества</span></h2>
+      <p class="section-sub">Мы делаем всё, чтобы каждый визит был комфортным, а результат — превзошёл ваши ожидания</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card fade-up">
+        <div class="adv-icon">💉</div>
+        <div class="adv-title">Безболезненное лечение</div>
+        <div class="adv-desc">Современные анестетики и мягкие методики гарантируют полный комфорт во время любой процедуры</div>
+      </div>
+      <div class="adv-card fade-up">
+        <div class="adv-icon">👨‍⚕️</div>
+        <div class="adv-title">Опытные врачи</div>
+        <div class="adv-desc">Наши специалисты имеют международные сертификаты и непрерывно повышают квалификацию</div>
+      </div>
+      <div class="adv-card fade-up">
+        <div class="adv-icon">🔬</div>
+        <div class="adv-title">Современное оборудование</div>
+        <div class="adv-desc">3D-томограф, цифровые слепки, лазерное лечение — технологии мирового уровня</div>
+      </div>
+      <div class="adv-card fade-up">
+        <div class="adv-icon">💎</div>
+        <div class="adv-title">Честные цены</div>
+        <div class="adv-desc">Прозрачное ценообразование без скрытых доплат. Рассрочка на дорогостоящие процедуры</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">✦ Что мы лечим</div>
+      <h2 class="section-title">Наши <span>услуги</span></h2>
+      <p class="section-sub">Полный спектр стоматологических услуг для всей семьи — от профилактики до сложных операций</p>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🦷</div>
+        <div class="srv-name">Лечение кариеса</div>
+        <div class="srv-desc">Безболезненное лечение кариеса любой сложности с применением современных материалов</div>
+        <div class="srv-price">от 350 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🔩</div>
+        <div class="srv-name">Имплантация зубов</div>
+        <div class="srv-desc">Установка имплантов мировых брендов с гарантией. Полное восстановление зубного ряда</div>
+        <div class="srv-price">от 4 500 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">✨</div>
+        <div class="srv-name">Установка виниров</div>
+        <div class="srv-desc">Керамические и композитные виниры для идеальной эстетики улыбки. Голливудская улыбка</div>
+        <div class="srv-price">от 2 800 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">💫</div>
+        <div class="srv-name">Отбеливание зубов</div>
+        <div class="srv-desc">Профессиональное отбеливание Zoom и KöR. Результат до 10 тонов за одно посещение</div>
+        <div class="srv-price">от 1 200 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">😁</div>
+        <div class="srv-name">Брекеты и элайнеры</div>
+        <div class="srv-desc">Исправление прикуса металлическими, керамическими брекетами и прозрачными капами</div>
+        <div class="srv-price">от 6 000 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🧒</div>
+        <div class="srv-name">Детская стоматология</div>
+        <div class="srv-desc">Бережное лечение зубов детей в игровой форме. Создаём позитивный опыт у стоматолога</div>
+        <div class="srv-price">от 200 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">🪥</div>
+        <div class="srv-name">Профессиональная чистка</div>
+        <div class="srv-desc">Удаление зубного камня и налёта ультразвуком и Air Flow. Полировка и защита эмали</div>
+        <div class="srv-price">от 400 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+      <div class="srv-card fade-up">
+        <div class="srv-icon">⚕️</div>
+        <div class="srv-name">Хирургическая стоматология</div>
+        <div class="srv-desc">Удаление зубов любой сложности, операции на дёснах, синус-лифтинг и костная пластика</div>
+        <div class="srv-price">от 500 000 сум</div>
+        <button class="srv-btn">Подробнее <span>→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-img">🏥</div>
+        <div class="about-badge-wrap">
+          <div class="about-badge-icon">🏅</div>
+          <div>
+            <div class="about-badge-num">№1</div>
+            <div class="about-badge-text">В Ташкенте 2024–2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-tag">✦ О нас</div>
+        <h2 class="section-title">SmilePro — это <span>доверие</span> и технологии</h2>
+        <p style="font-size:16px;color:var(--gray);line-height:1.8;margin-bottom:24px;">
+          SmilePro Dental Clinic — современная стоматологическая клиника в Ташкенте, где сочетаются опыт врачей, цифровые технологии и внимательное отношение к каждому пациенту. Мы создаём не просто красивые улыбки, а уверенность в себе.
+        </p>
+        <p style="font-size:15px;color:var(--gray);line-height:1.8;margin-bottom:32px;">
+          Каждый пациент — это уникальная история. Мы разрабатываем персональный план лечения, учитывая все особенности здоровья и пожелания. Наша цель — не просто вылечить, а создать отношения на долгие годы.
+        </p>
+        <ul class="about-list">
+          <li><div class="about-check">✓</div>Лицензированная клиника с 2018 года</li>
+          <li><div class="about-check">✓</div>Команда из 12 опытных специалистов</li>
+          <li><div class="about-check">✓</div>3D-диагностика и цифровое планирование</li>
+          <li><div class="about-check">✓</div>Гарантия на все виды работ</li>
+          <li><div class="about-check">✓</div>Рассрочка без переплат</li>
+        </ul>
+        <div style="margin-top:36px;">
+          <a href="#contact" class="btn btn-primary">Узнать больше о нас →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCTORS ===== -->
+<section class="doctors" id="doctors">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">✦ Команда</div>
+      <h2 class="section-title">Наши <span>специалисты</span></h2>
+      <p class="section-sub">Высококвалифицированные врачи с международным опытом и искренней заботой о пациентах</p>
+    </div>
+    <div class="doctors-grid">
+      <div class="doc-card fade-up">
+        <div class="doc-photo">👨‍⚕️</div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Aziz Karimov</div>
+          <div class="doc-spec">Стоматолог-ортопед</div>
+          <div class="doc-meta">
+            <div class="doc-exp">Опыт: <strong>9 лет</strong></div>
+            <div class="doc-stars">★★★★★</div>
+          </div>
+          <p style="font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:16px;">Специализируется на протезировании, имплантации и эстетической стоматологии. Прошёл стажировку в Германии.</p>
+          <a href="#contact" class="btn btn-primary btn-sm doc-btn">Записаться →</a>
+        </div>
+      </div>
+      <div class="doc-card fade-up">
+        <div class="doc-photo">👩‍⚕️</div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Malika Rakhimova</div>
+          <div class="doc-spec">Терапевт-стоматолог</div>
+          <div class="doc-meta">
+            <div class="doc-exp">Опыт: <strong>7 лет</strong></div>
+            <div class="doc-stars">★★★★★</div>
+          </div>
+          <p style="font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:16px;">Эксперт в лечении кариеса, эндодонтии и эстетических реставрациях. Бережный подход к каждому пациенту.</p>
+          <a href="#contact" class="btn btn-primary btn-sm doc-btn">Записаться →</a>
+        </div>
+      </div>
+      <div class="doc-card fade-up">
+        <div class="doc-photo">👨‍⚕️</div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Timur Saidov</div>
+          <div class="doc-spec">Хирург-имплантолог</div>
+          <div class="doc-meta">
+            <div class="doc-exp">Опыт: <strong>11 лет</strong></div>
+            <div class="doc-stars">★★★★★</div>
+          </div>
+          <p style="font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:16px;">Провёл более 2000 операций по имплантации. Специалист по сложным хирургическим случаям и костной пластике.</p>
+          <a href="#contact" class="btn btn-primary btn-sm doc-btn">Записаться →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS ===== -->
+<section class="steps" id="steps">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">✦ Процесс</div>
+      <h2 class="section-title">Этапы <span>лечения</span></h2>
+      <p class="section-sub">Простой и понятный процесс от первого визита до сияющей улыбки</p>
+    </div>
+    <div class="steps-track">
+      <div class="step">
+        <div class="step-icon">🔍<div class="step-num">1</div></div>
+        <div>
+          <div class="step-title">Консультация и диагностика</div>
+          <div class="step-desc">Осмотр, 3D-снимок и полная диагностика состояния полости рта за один визит</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">📋<div class="step-num">2</div></div>
+        <div>
+          <div class="step-title">План лечения</div>
+          <div class="step-desc">Персональный план с описанием всех этапов, сроков и стоимости без скрытых платежей</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">💊<div class="step-num">3</div></div>
+        <div>
+          <div class="step-title">Процедура</div>
+          <div class="step-desc">Комфортное лечение в современно оснащённом кабинете с опытным специалистом</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">✅<div class="step-num">4</div></div>
+        <div>
+          <div class="step-title">Контроль и рекомендации</div>
+          <div class="step-desc">Фотофиксация результата, гарантийные обязательства и индивидуальные рекомендации</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">✦ Отзывы</div>
+      <h2 class="section-title">Что говорят наши <span>пациенты</span></h2>
+      <p class="section-sub">Более 5000 довольных пациентов — лучшее доказательство нашего качества</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Очень понравился сервис. Лечение прошло спокойно и без боли. Теперь не боюсь ходить к стоматологу. Доктор Малика очень внимательная и профессиональная.»</p>
+        <div class="rev-author">
+          <div class="rev-avatar">👩</div>
+          <div>
+            <div class="rev-name">Нилуфар Хасанова</div>
+            <div class="rev-meta">Лечение кариеса · 3 недели назад</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Поставил имплант у доктора Тимура. Операция прошла быстро и безболезненно. Результатом очень доволен. Клиника чистая, персонал вежливый и отзывчивый.»</p>
+        <div class="rev-author">
+          <div class="rev-avatar">��</div>
+          <div>
+            <div class="rev-name">Бобур Алимов</div>
+            <div class="rev-meta">Имплантация · 1 месяц назад</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Делала виниры — результат потрясающий! Улыбка как у голливудских звёзд. Доктор Азиз подобрал идеальный цвет и форму. Всем рекомендую SmilePro!»</p>
+        <div class="rev-author">
+          <div class="rev-avatar">👩</div>
+          <div>
+            <div class="rev-name">Зарина Юсупова</div>
+            <div class="rev-meta">Виниры · 2 месяца назад</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">«Привела ребёнка 6 лет — переживала, что будет плакать. Но врач нашёл подход, всё прошло легко и в игровой форме. Ребёнок сам хочет вернуться! Спасибо огромное.»</p>
+        <div class="rev-author">
+          <div class="rev-avatar">👩</div>
+          <div>
+            <div class="rev-name">Дилноза Каримова</div>
+            <div class="rev-meta">Детская стоматология · 3 недели назад</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEFORE / AFTER ===== -->
+<section class="before-after" id="results">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">✦ Результаты</div>
+      <h2 class="section-title">До и после <span>лечения</span></h2>
+      <p class="section-sub">Реальные результаты наших пациентов — видимый эффект от каждой процедуры</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card fade-up">
+        <div class="ba-images">
+          <div class="ba-before">
+            😬
+            <span class="ba-label">До</span>
+          </div>
+          <div class="ba-after">
+            😁
+            <span class="ba-label">После</span>
+          </div>
+        </div>
+        <div class="ba-body">
+          <div class="ba-type">✨ Виниры</div>
+          <div class="ba-info">Керамические виниры E.max · Результат за 2 визита</div>
+        </div>
+      </div>
+      <div class="ba-card fade-up">
+        <div class="ba-images">
+          <div class="ba-before" style="background:linear-gradient(145deg,#fef3c7,#fde68a);">
+            🦷
+            <span class="ba-label">До</span>
+          </div>
+          <div class="ba-after" style="background:linear-gradient(145deg,#ecfdf5,#d1fae5);">
+            🦷
+            <span class="ba-label">После</span>
+          </div>
+        </div>
+        <div class="ba-body">
+          <div class="ba-type">💫 Отбеливание</div>
+          <div class="ba-info">Zoom отбеливание · Осветление на 8 тонов</div>
+        </div>
+      </div>
+      <div class="ba-card fade-up">
+        <div class="ba-images">
+          <div class="ba-before" style="background:linear-gradient(145deg,#fee2e2,#fecaca);">
+            😶
+            <span class="ba-label">До</span>
+          </div>
+          <div class="ba-after" style="background:linear-gradient(145deg,#d1fae5,#a7f3d0);">
+            😄
+            <span class="ba-label">После</span>
+          </div>
+        </div>
+        <div class="ba-body">
+          <div class="ba-type">🔩 Имплантация</div>
+          <div class="ba-info">Имплант Nobel Biocare · Срок службы 25+ лет</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING FORM ===== -->
+<section class="booking" id="contact">
+  <div class="container">
+    <div class="booking-inner">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;color:white;margin-bottom:20px;text-transform:uppercase;letter-spacing:0.5px;">
+          ✦ Записаться
+        </div>
+        <h2 class="booking-title">Запишитесь на<br/>консультацию</h2>
+        <p class="booking-sub">Первичный осмотр и консультация — бесплатно. Заполните форму и мы перезвоним вам в течение 15 минут</p>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Адрес</div>
+              <div class="contact-val">г. Ташкент, ул. Мустакиллик, 45</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Телефон</div>
+              <div class="contact-val">+998 90 123 45 67</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Время работы</div>
+              <div class="contact-val">Пн–Сб, 09:00–20:00</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">✈️</div>
+            <div>
+              <div class="contact-label">Telegram</div>
+              <div class="contact-val">@smilepro_dental</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-wrap">
+        <div class="form-title">📅 Форма записи</div>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Ваше имя *</label>
+              <input class="form-input" type="text" placeholder="Введите ваше имя" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Номер телефона *</label>
+              <input class="form-input" type="tel" placeholder="+998 _ _ _ _ _ _ _ _ _" required/>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Выберите услугу</label>
+              <select class="form-select">
+                <option value="">— Выберите услугу —</option>
+                <option>Лечение кариеса</option>
+                <option>Имплантация зубов</option>
+                <option>Установка виниров</option>
+                <option>Отбеливание зубов</option>
+                <option>Брекеты и элайнеры</option>
+                <option>Детская стоматология</option>
+                <option>Профессиональная чистка</option>
+                <option>Хирургическая стоматология</option>
+                <option>Первичная консультация</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Комментарий</label>
+              <textarea class="form-textarea" placeholder="Опишите вашу проблему или пожелания..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-btn">📅 Записаться на приём</button>
+          <p style="text-align:center;font-size:12px;color:#94a3b8;margin-top:12px;">Нажимая кнопку, вы соглашаетесь с <a href="#" style="color:var(--teal)">политикой конфиденциальности</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">🦷</div>
+        <span class="footer-logo-text">SmilePro Dental</span>
+      </div>
+      <p class="footer-desc">Современная стоматологическая клиника в Ташкенте. Забота, комфорт и гарантия качества с 2018 года.</p>
+      <div class="footer-socials">
+        <a class="soc-btn" href="#" title="Instagram">📸</a>
+        <a class="soc-btn" href="#" title="Telegram">✈️</a>
+        <a class="soc-btn" href="#" title="Facebook">📘</a>
+        <a class="soc-btn" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">О клинике</a></li>
+        <li><a href="#doctors">Наши врачи</a></li>
+        <li><a href="#results">Результаты</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Услуги</h4>
+      <ul>
+        <li><a href="#services">Лечение кариеса</a></li>
+        <li><a href="#services">Имплантация</a></li>
+        <li><a href="#services">Виниры</a></li>
+        <li><a href="#services">Отбеливание</a></li>
+        <li><a href="#services">Брекеты</a></li>
+        <li><a href="#services">Детская стоматология</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <ul>
+        <li><a href="#">📍 ул. Мустакиллик, 45</a></li>
+        <li><a href="tel:+998901234567">📞 +998 90 123 45 67</a></li>
+        <li><a href="#">🕐 Пн–Сб, 09:00–20:00</a></li>
+        <li><a href="#">✈️ @smilepro_dental</a></li>
+        <li><a href="#">✉️ info@smilepro.uz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SmilePro Dental Clinic. Все права защищены.</span>
+    <span>
+      <a href="#">Политика конфиденциальности</a>
+      &nbsp;·&nbsp;
+      <a href="#">Условия использования</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Burger menu
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+    const spans = burger.querySelectorAll('span');
+    if (mobileNav.classList.contains('open')) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      spans[0].style.transform = '';
+      spans[1].style.opacity = '';
+      spans[2].style.transform = '';
+    }
+  });
+  function closeMobile() {
+    mobileNav.classList.remove('open');
+    burger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-btn');
+    btn.textContent = '✅ Заявка отправлена!';
+    btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '📅 Записаться на приём';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : '';
+    });
+  });
+</script>
+</body>
+</html>
